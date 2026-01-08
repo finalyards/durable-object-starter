@@ -1,0 +1,39 @@
+# Top-level configuration
+name = "durable-object-starter"
+main = "src/index.ts"
+compatibility_date = "2026-01-01"
+
+[[durable_objects.bindings]]
+name = "MY_DURABLE_OBJECT"
+class_name = "MyDurableObject"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["MyDurableObject"]
+
+#workers_dev = false
+#route = { pattern = "example.org/*", zone_name = "example.org" }
+
+#kv_namespaces = [
+#    { binding = "<MY_NAMESPACE>", id = "<KV_ID>" }
+#]
+
+#[env.staging]
+#name = "my-worker-staging"
+#route = { pattern = "staging.example.org/*", zone_name = "example.org" }
+
+#kv_namespaces = [
+#    { binding = "<MY_NAMESPACE>", id = "<STAGING_KV_ID>" }
+#]
+
+
+#|[[migrations]]
+#|tag = "v2"
+#|
+#|[[migrations.renamed_classes]]
+#|from = "OldChatRoom"
+#|to = "ChatRoom"
+#|
+#|[[migrations]]
+#|tag = "v3"
+#|deleted_classes = [ "DeprecatedRoom" ]
